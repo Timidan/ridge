@@ -14,7 +14,7 @@ A football giveaway that pays only if your team wins. The prize is locked on Sol
 [![Checks](https://img.shields.io/badge/checks-9%20program%20%2B%206%20unit-2ea44f)](#run-it-yourself)
 [![License: MIT](https://img.shields.io/badge/license-MIT-000)](LICENSE)
 
-**[Live site](https://ridge.timidan.xyz)** · **[Watch the film](https://youtu.be/tr9cpmEE8gg)** · **[A real giveaway](https://ridge.timidan.xyz/g/Hut5Y4JhJjRPArKFSfoBj8teLoj9AyzqxxTfpjDGesSU)**
+**[Live site](https://ridge.timidan.xyz)** · **[Watch the film](https://youtu.be/tr9cpmEE8gg)** · **[Claim a share now](https://ridge.timidan.xyz/g/W1usju8dh7u34o6yrxsFVUGQx7fu5QtbcVvJQU7MP5A)** · **[A settled giveaway](https://ridge.timidan.xyz/g/Hut5Y4JhJjRPArKFSfoBj8teLoj9AyzqxxTfpjDGesSU)**
 
 **Program ID:** `HwXK8WbULwUjnPQwnUnR5ByzdmGZsLqmX5KkMKBDT1Xj` ([Solscan](https://solscan.io/account/HwXK8WbULwUjnPQwnUnR5ByzdmGZsLqmX5KkMKBDT1Xj))
 
@@ -33,18 +33,18 @@ Every number below is read from Solana mainnet or from this repository. The tran
 | | |
 |---|---|
 | Program | Live on mainnet since 5 Dec 2026. 39,456 bytes, 3 instructions, 377 lines of Rust |
-| Giveaways run on mainnet | 1 (Arsenal, Tottenham Hotspur vs Arsenal, 6 Dec 2026) |
-| Shares locked and claimed | 5 of 5, by 5 different wallets |
-| First claim | 42 minutes after the lock |
-| Fully claimed | 1 hour 41 minutes after the lock |
+| Giveaways run on mainnet | 2. Arsenal (Tottenham Hotspur vs Arsenal, 6 Dec), settled. [Bayern Munich](https://ridge.timidan.xyz/g/W1usju8dh7u34o6yrxsFVUGQx7fu5QtbcVvJQU7MP5A) (vs Slavia Prague, 8 Dec), open to claim |
+| Shares locked and claimed | Arsenal: 5 of 5, by 5 different wallets. Bayern Munich: 3 locked, open until kickoff |
+| Arsenal's first claim | 42 minutes after the lock |
+| Arsenal fully claimed | 1 hour 41 minutes after the lock |
 | What fans paid | 0 SOL. The gate paid 0.00403844 SOL for each claim |
-| What the creator paid | 0.0729 SOL in all: 0.0483 to buy the prize on World, 0.0246 to lock it |
-| Buy to lock | 9 seconds apart, two wallet approvals |
+| What the creator paid | Arsenal, 5 shares: 0.0729 SOL (0.0483 to buy on World, 0.0246 to lock). Bayern Munich, 3 shares: 0.0627 SOL (0.0461 to buy, 0.0166 to lock) |
+| Buy to lock | 9 and 8 seconds apart, two wallet approvals each |
 | Compute | The lock transaction used 63,344 units; each claim 60,454 to 63,454 |
 | Settlement | World settled all five shares 2 hours 20 minutes after kickoff |
 | Checks | 9 program checks on a local validator, 6 unit tests |
 
-> **No winning giveaway has settled through Ridge yet.** The first real one ended in a draw, so World expired the shares and nobody was paid. Ridge's page shows exactly that.
+> **No winning giveaway has settled through Ridge yet.** The first real one ended in a draw, so World expired the shares and nobody was paid. Ridge's page shows exactly that. The second, [Bayern Munich vs Slavia Prague](https://ridge.timidan.xyz/g/W1usju8dh7u34o6yrxsFVUGQx7fu5QtbcVvJQU7MP5A), kicks off Tue 8 Dec at 20:00 UTC. World has Bayern at 86¢; if they win, World pays each claimed share $1 about two hours after full time, and the page will show each payout.
 
 ## The problem
 
@@ -132,7 +132,17 @@ The program takes any Token-2022 mint. That is how a creator can back a draw as 
 | 6 Dec 18:50:37 to 18:50:39 | The match is a draw. World settles and expires all five shares, and the creator's spare 0.275598 tokens | [`33RS4hsL…`](https://solscan.io/tx/33RS4hsLu2NPcicmKcCZSCtAkBLUTCgEyEptNDaGz7AQVkN8j3CLHnzCyd3oNnj4ATC762zJFwmB99Z9zTAf9qJh) |
 | 6 Dec 19:15 | Ridge records World's result. The page reads "Full time: a draw" | [the page](https://ridge.timidan.xyz/g/Hut5Y4JhJjRPArKFSfoBj8teLoj9AyzqxxTfpjDGesSU) |
 
-### Every claim
+### The second giveaway: open now
+
+| When (UTC) | What happened | Transaction |
+|---|---|---|
+| 7 Dec 03:43:21 | The creator buys 3.16713 Bayern Munich Yes on World for 0.0461 SOL | [`277GyWG2…`](https://solscan.io/tx/277GyWG2FCK1faud9sMo3i8bnggVpAnnWmiaJsaSKdSDw7r1fFeCD6hyxmz2JkZeDVkHEdDCd5HgQi4Fo95pJGps) |
+| 7 Dec 03:43:29 | The lock: 3 shares of 1 token, and 0.0121 SOL to the gate for three fans' fees | [`46a8PczY…`](https://solscan.io/tx/46a8PczYJpj3AuS4J2ZGnG54eroRgphtAmRfRGsmjCV8mGaAuirsCfiPQh4w12YC7DLNXbg3K1FcBSSst5bGVxht) |
+| 8 Dec 20:00 | Kickoff, and claims close | |
+
+Giveaway account: [`W1usju8dh7u34o6yrxsFVUGQx7fu5QtbcVvJQU7MP5A`](https://solscan.io/account/W1usju8dh7u34o6yrxsFVUGQx7fu5QtbcVvJQU7MP5A). The lock used 68,912 compute units.
+
+### Every claim of the first giveaway
 
 The gate paid each claim's fee and opened each fan's accounts. No fan spent any SOL.
 
@@ -196,13 +206,13 @@ Ridge has not yet carried a winning share to full time. That World pays a positi
 
 ## Try it
 
-- **Look:** open [the real giveaway](https://ridge.timidan.xyz/g/Hut5Y4JhJjRPArKFSfoBj8teLoj9AyzqxxTfpjDGesSU). No wallet is needed to read the result, the claims and the transactions behind them.
+- **Claim:** open [the Bayern Munich giveaway](https://ridge.timidan.xyz/g/W1usju8dh7u34o6yrxsFVUGQx7fu5QtbcVvJQU7MP5A) before Tue 8 Dec 20:00 UTC, connect a wallet and press **Claim free share**. You pay nothing. Not offered in the countries where World is unavailable.
+- **Look:** open [the settled Arsenal giveaway](https://ridge.timidan.xyz/g/Hut5Y4JhJjRPArKFSfoBj8teLoj9AyzqxxTfpjDGesSU). No wallet is needed to read the result, the claims and the transactions behind them.
 - **Start one:** open [Start a giveaway](https://ridge.timidan.xyz/start), pick a team, set the fans and the amount, connect Phantom or Solflare and press **Buy and lock**. This spends real SOL, and the page shows the total before you sign.
-- **Claim:** open a giveaway's link on a phone or a computer, connect a wallet and press **Claim free share**.
 
 ## Built with
 
-Solana · native Rust program · Token-2022 · World's order API · Wallet Standard (Phantom, Solflare, Trust Wallet) · Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Docker
+Solana · native Rust program · Token-2022 · World's order API · Wallet Standard (Phantom, Solflare, Trust Wallet) · Solana Mobile Wallet Adapter (Android) · Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Docker
 
 ## What is in this repo
 
@@ -232,14 +242,14 @@ The program builds as SBPF v3 with Agave 4.4.2 (platform tools v1.57, `solana-pr
 
 ## Limits
 
-- No giveaway has paid out yet. The payout is World's own, and Ridge has so far shown only an expired one.
+- No giveaway has paid out yet. The payout is World's own, and Ridge has so far shown only an expired one; the Bayern Munich giveaway settles after this hackathon's deadline.
 - Winners are the first wallets to claim, one share each. A creator cannot pick or draw winners yet.
 - Buying inside the page takes two wallet approvals, the purchase and then the lock: World's order transaction has no room for the lock. It pays in SOL only, and World has no exact-amount order, so the creator may keep a few spare tokens (0.275598 in the first giveaway).
 - Claim receipts stay on chain after a giveaway closes (about 0.001 SOL each).
 
 ## Next
 
-1. A giveaway that wins, so World's payout to fans is on record through Ridge.
+1. A winning giveaway on record: the Bayern Munich one settles on 8 Dec, after the deadline.
 2. Winners picked or drawn by the creator, not only first come.
 3. One approval for buy and lock, if World's order leaves room.
 
