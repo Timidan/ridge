@@ -1,0 +1,33 @@
+services:
+  web:
+    build: .
+    image: ridge-web
+    container_name: ridge-web
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      # Each giveaway's record: the page keeps working after World closes the token or the creator closes the giveaway.
+      - ./data:/app/data
+    networks: [public_proxy]
+    cpus: 1
+    mem_limit: 768m
+  # Records results and World's payouts while World's market still exists, every 5 minutes.
+  tick:
+    image: ridge-web
+    container_name: ridge-tick
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [web]
+    networks: [public_proxy]
+    mem_limit: 96m
+    command:
+      - node
+      - -e
+      - >-
+        const go = () => fetch("http://ridge-web:3000/api/tick", { method: "POST", headers: { authorization: "Bearer " + process.env.TICK_SECRET } })
+        .then((r) => r.text()).then((t) => console.log(new Date().toISOString(), t.slice(0, 400)), (e) => console.error(new Date().toISOString(), e.message));
+        const next = () => setTimeout(() => { go(); next(); }, 300000 - (Date.now() % 300000) + 2000);
+        setTimeout(go, 20000); next();
+networks:
+  public_proxy:
+    external: true

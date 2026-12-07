@@ -1,0 +1,14 @@
+research/
+ideation/
+data/
+.env*
+node_modules/
+target/
+.anchor/
+test-ledger*/
+*.keypair.json
+*-keypair.json
+.next*/
+next-env.d.ts
+*.tsbuildinfo
+!.env.example

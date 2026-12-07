@@ -1,0 +1,545 @@
+/* The creator's page. It reuses the giveaway page's pieces (.lede, .act, .go, .quiet, .facts) and adds the form, the
+   lists and the rail. An app page: one centred column, header included, so a choice and its button stay close. */
+.start {
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(20px, 3vw, 40px);
+}
+@media (min-width: 900px) {
+  .start {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+  .start-rail {
+    position: sticky;
+    top: 24px;
+  }
+}
+.start-main {
+  container: start-main / inline-size;
+  min-width: 0;
+}
+.start-main h1 {
+  margin: 0;
+  font-size: clamp(34px, 7cqi, 56px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.start h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* A selector, not a button: the options share one grey track and the chosen one is a lighter block in it. */
+.track {
+  display: flex;
+  gap: 2px;
+  margin-top: 24px;
+  padding: 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.track button {
+  flex: none;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+.track button:hover {
+  color: var(--ink);
+}
+/* The ring is drawn inside the segment: the track scrolls, so anything outside it would be cut off. */
+.track button:focus-visible {
+  outline-offset: -2px;
+}
+.track button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
+  color: var(--ink);
+}
+
+.positions,
+.games {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.positions button,
+.games button {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.positions button:hover,
+.games button:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.positions button:active,
+.games button:active {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.positions .num,
+.games .price {
+  color: var(--soft);
+  white-space: nowrap;
+}
+/* One row per game: kickoff, then each team with World's price. On a narrow column the kickoff sits above. */
+.games li {
+  display: grid;
+  /* On a narrow column each team gets its own full row, so a long name never runs into its price. */
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.games .when {
+  grid-column: 1 / -1;
+  padding: 10px 12px 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.games button {
+  border-bottom: 0;
+}
+.games button + button {
+  border-top: 1px solid var(--line);
+}
+@container (min-width: 520px) {
+  .games li {
+    grid-template-columns: 6.5em minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: dense;
+    align-items: stretch;
+  }
+  .games .when {
+    grid-column: auto;
+    align-self: center;
+    padding: 0 4px;
+  }
+  .games .when + button,
+  .games button + button {
+    border-top: 0;
+    border-inline-start: 1px solid var(--line);
+  }
+}
+
+.more-games {
+  padding-inline: 0;
+  color: var(--ink);
+}
+
+.fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  max-width: 32rem;
+}
+.fields label {
+  display: grid;
+  gap: 6px;
+}
+.fields label > span:first-child {
+  font-size: 14px;
+  color: var(--soft);
+}
+.fields input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--raise);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+/* The date's separators would take the font's wide tabular colon and comma. */
+.fields input[type="datetime-local"] {
+  font-variant-numeric: normal;
+}
+.fields input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+/* The dollar sign sits inside the field, so all three fields share one left edge and the unit is read with the value. */
+.money {
+  position: relative;
+  display: block;
+}
+.money > span {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 18px;
+  pointer-events: none;
+}
+.money input {
+  padding-inline-start: 28px;
+}
+.fields .act-row {
+  margin-top: 8px;
+}
+.go[aria-disabled="true"] {
+  background: var(--hover);
+  color: var(--faint);
+  cursor: not-allowed;
+}
+/* A link-sized action inside a sentence: no side padding, so it lines up with the words. */
+.cancel.inline {
+  padding: 12px 0;
+  margin-block: -12px;
+  color: var(--ink);
+}
+
+.link {
+  margin: 24px 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--raise);
+  overflow-wrap: anywhere;
+}
+
+.made ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.made li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.made li div {
+  display: grid;
+  min-width: 0;
+}
+/* A finger-sized link without moving the line under it. */
+.made li a {
+  padding-block: 10px;
+  margin-block: -10px;
+}
+.made li .num {
+  font-size: 14px;
+  color: var(--soft);
+}
+.made .quiet {
+  flex: none;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.made .state {
+  color: var(--soft);
+  font-size: 15px;
+}
+.made > .cancel {
+  padding-inline: 0;
+}
+.preview-card {
+  container-type: inline-size;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 4px 0 var(--team, var(--hover));
+}
+.preview-h {
+  margin: 0;
+  font-size: clamp(24px, 8cqi, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.preview-card .facts {
+  margin-top: 0;
+}
+.preview-card .facts dd {
+  font-size: clamp(16px, 5.2cqi, 24px);
+}
+
+/* With nothing in the rail (choosing a match), the steps take one centred column. */
+@media (min-width: 900px) {
+  .start:has(> .start-rail:empty) {
+    grid-template-columns: minmax(0, 52rem);
+    justify-content: center;
+  }
+}
+.games .team-line {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 719px) {
+  .track {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+  }
+}
+/* review fixes */
+
+/* The set step's panel: what fans will see on the left, the fields that shape it on the right, one height. The team's
+   colour runs along its top edge. Below 720px the card sits above the fields. */
+.deal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: inset 0 4px 0 var(--team, var(--hover));
+  overflow: hidden;
+}
+.deal > .preview-card {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-block-end: 1px solid var(--line);
+}
+.deal > .fields {
+  margin: 0;
+  max-width: none;
+  padding: 24px;
+  align-content: start;
+}
+.deal fieldset {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.deal fieldset:disabled input {
+  color: var(--soft);
+}
+/* On a phone the card above the fields keeps only the team and the promise: its facts repeat the fields right under
+   it, and without them Buy and lock stays on the first screen. */
+@container start-main (max-width: 719px) {
+  .deal > .preview-card .facts {
+    display: none;
+  }
+}
+@container start-main (min-width: 720px) {
+  .deal {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .deal > .preview-card {
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--line);
+  }
+}
+
+/* The action: the button, or a run in progress in its place and at its height, with the cost line always under it so
+   nothing moves when a run starts or ends. */
+.deal-act {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.deal-act > .go {
+  justify-self: start;
+}
+.deal-act > p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.run {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3px;
+  height: 44px; /* the button's height (.go min-height) */
+}
+.run-now {
+  display: grid;
+  grid-template-columns: 30px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+.run-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 600;
+}
+.run-text {
+  justify-self: end;
+  color: var(--soft);
+  font-size: 14px;
+  text-align: end;
+}
+.run-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.run-track > span {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-2);
+}
+.run-track > span[data-on] {
+  background: var(--ink);
+}
+
+/* Quick picks for the close time, right under its field: the same grey track as the league tabs, in field width. */
+.track.close-picks {
+  margin-top: -8px;
+}
+.close-picks button {
+  flex: 1 1 auto;
+  padding: 8px 6px;
+  font-size: 14px;
+}
+/* Four short picks fit a phone's field, so no scrolling fade here (the league tabs keep theirs). */
+.track.close-picks {
+  mask-image: none;
+}
+
+/* The buy's summary above the button, as a swap app shows it: label left, amount right with Solana's mark. */
+.pay {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.pay > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+}
+.pay dt {
+  color: var(--soft);
+}
+.pay dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.pay dd svg {
+  width: 14px;
+  height: 11px;
+}
+.pay .usd {
+  color: var(--soft);
+}
+.pay-total dd {
+  font-size: 17px;
+  font-weight: 600;
+}
+.pay-total dd svg {
+  width: 17px;
+  height: 13px;
+}
+.pay-total .usd {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* World's split under a match row: home, draw, away. */
+.game-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 2px;
+  height: 3px;
+  margin: 2px 12px 10px;
+}
+.game-bar > span {
+  min-width: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.5);
+}
+.game-bar > span[data-draw] {
+  background: rgb(255 255 255 / 0.15);
+}
+@container (min-width: 520px) {
+  .game-bar {
+    grid-column: 2 / -1;
+  }
+}
+
+/* The review before signing: each transaction as a numbered line, then who will ask and how often. */
+.review-steps {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.review-steps li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.review-steps li + li {
+  border-top: 1px solid var(--line);
+}
+.review-steps li > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+.review-steps .soft,
+.review-note {
+  color: var(--soft);
+  font-size: 14px;
+}
+.review-note {
+  margin: 0 0 16px;
+}
+
+/* With a draw: home, draw, away in one row on a wide column, the draw narrower since its name is one word. */
+@container (min-width: 520px) {
+  .games li:has(.game-draw) {
+    grid-template-columns: 6.5em minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 1fr);
+  }
+  .games .game-draw + button {
+    border-inline-start: 1px solid var(--line);
+  }
+}

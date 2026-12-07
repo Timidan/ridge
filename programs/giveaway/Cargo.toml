@@ -1,0 +1,20 @@
+[package]
+name = "giveaway"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "2.3"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
+
+[features]
+custom-panic = []
+default = ["custom-panic"]

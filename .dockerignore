@@ -1,0 +1,11 @@
+node_modules
+.next*
+.git
+data
+ideation
+research
+programs/giveaway/target
+test-ledger
+.claude
+.env*
+compose.yaml

@@ -1,0 +1,2555 @@
+@import "tailwindcss";
+
+/*
+  Ridge is laid out as Jupiter Predict and its World Cup Challenge page (the owner's pick, 5 Dec 2026): a sidebar
+  shell, league tabs, a prize banner, a grid of cards, and campaign pages with a timeline and a claim panel. The
+  colours are the owner's pick from a "black smoke" sample (5 Dec 2026): black and white only, white pill buttons,
+  white smoke behind the headline boxes. Each giveaway carries its team's image and colour from World, the only colour.
+*/
+:root {
+  --paper: #000;
+  --side: #000;
+  --card: #111;
+  --raise: #1a1a1a;
+  --hover: #262626;
+  --ink: #fff;
+  --soft: #b9b9b9;
+  --faint: #9a9a9a;
+  --line: #242424;
+  --line-2: #3a3a3a;
+  --yes: #5ac774;
+  /* No accent colour: the main button and prizes are off-white, what is open or chosen is a white tint. */
+  --acc: #efefed;
+  --acc-2: #fff;
+  --on-acc: #000;
+  --tint: #fff;
+  --tint-ink: #fff;
+  --box: #000;
+  --no: #fe3e40;
+  --radius: 16px;
+  --side-w: 232px;
+  color-scheme: dark;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* A headline that takes focus when its step changes is a landing point, not a control: no ring. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+code {
+  font: 13px ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+.num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+}
+/* The big prize counts stay in the sans, as in the sample. */
+.big,
+.banner-prize strong {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+.soft {
+  color: var(--soft);
+}
+
+/* The shell: sidebar of places on a wide screen, a top bar with search and the wallet, a tab bar on a phone. */
+.main {
+  min-width: 0;
+  padding-bottom: 72px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 440px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--raise);
+  color: var(--faint);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: none;
+}
+.search:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-inline-start: auto;
+}
+.network {
+  font-size: 14px;
+  color: var(--faint);
+}
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--side);
+  border-top: 1px solid var(--line);
+}
+.tabbar a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 72px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: var(--faint);
+  font-size: 12px;
+  text-decoration: none;
+}
+.tabbar a[aria-current="page"] {
+  color: var(--ink);
+}
+@media (max-width: 559px) {
+  .search {
+    display: none;
+  }
+  .topbar .network {
+    display: none;
+  }
+}
+/* The app's places: in the top bar on a computer, in the tab bar on a phone. A place is a word; the one you are on is
+   ink and underlined, not a filled block (only buttons are filled shapes). */
+.top-nav {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .shell {
+    max-width: 82rem;
+    margin-inline: auto;
+  }
+  .top-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-end: 12px;
+  }
+  .top-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--soft);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .top-nav a:hover {
+    color: var(--ink);
+  }
+  .top-nav a[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .top-brand {
+    margin-inline-end: 16px;
+  }
+  .tabbar {
+    display: none;
+  }
+  .main {
+    padding-bottom: 0;
+  }
+  .topbar {
+    padding: 10px 24px;
+    gap: 16px;
+  }
+}
+
+/* Buttons: World's white pill for the main action, a raised grey pill for the rest. */
+.go,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 48px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms,
+    transform 120ms;
+}
+.go {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+.go:hover {
+  background: var(--acc-2);
+}
+.quiet {
+  background: var(--hover);
+  color: #fff;
+}
+.quiet:hover {
+  background: #3a3a3a;
+}
+.go:active,
+.quiet:active {
+  transform: translateY(1px);
+}
+.go.small,
+.quiet.small {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.go.wide {
+  width: 100%;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.cancel {
+  padding: 12px 6px;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: 0 clamp(16px, 2.4vw, 32px) 48px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 48px;
+  background: var(--hover);
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chip.open {
+  background: color-mix(in srgb, var(--tint) 20%, transparent);
+  color: var(--tint-ink);
+}
+.chip.money {
+  background: color-mix(in srgb, var(--acc) 16%, transparent);
+  color: var(--acc);
+}
+
+/* League tabs, underlined as Jupiter's categories. */
+.tabs {
+  display: flex;
+  gap: 24px;
+  margin: 8px 0 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs a {
+  flex: none;
+  padding: 14px 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.tabs a:hover {
+  color: var(--ink);
+}
+.tabs a[aria-current="page"] {
+  border-bottom-color: var(--acc);
+  color: var(--ink);
+}
+
+/* The next giveaway as a banner, as Jupiter's prize-pool banner: what it is, the prize, the numbers and the actions. */
+.banner {
+  display: grid;
+  /* One column the banner's own width on a phone: it clips what overflows (the smoke), so nothing may. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 22px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tint) 30%, var(--line));
+  border-radius: 20px;
+  background: var(--box);
+}
+/* The smoke fills its box behind the words, on a layer of its own so a ticking clock never repaints it. */
+.smoke {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+/* Where words sit on the smoke, the box darkens it. Boxes whose words run across them get an even dim; the wide
+   landing hero darkens only its left, where the headline is, since the card on its right is solid. */
+.land-hero::after,
+.banner::after,
+.campaign-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.72);
+}
+@media (min-width: 1000px) {
+  .land-hero:has(.deck)::after {
+    background: linear-gradient(90deg, #000 0, rgb(0 0 0 / 0.94) 42%, transparent 72%);
+  }
+}
+/* A focus ring on the smoke gets a black band inside it, so it shows on a white patch too. */
+.land-hero :focus-visible,
+.banner :focus-visible,
+.campaign-head :focus-visible {
+  box-shadow: 0 0 0 3px #000;
+}
+@media (min-width: 1100px) {
+  .banner::after {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.94) 0, rgb(0 0 0 / 0.9) 42%, rgb(0 0 0 / 0.2) 62%);
+  }
+}
+@media (min-width: 1100px) {
+  .banner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+  }
+}
+.banner-main {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.banner-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.banner-title strong {
+  display: block;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.banner-title .soft {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.banner-prize {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: center;
+}
+.banner-prize strong {
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--acc);
+}
+.banner-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 15px;
+}
+.kv span {
+  color: var(--soft);
+}
+.banner-actions {
+  display: grid;
+  /* Side by side when both fit, stacked on a small phone. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Every open giveaway as a card, as Jupiter's market cards. */
+.grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+}
+.grid > li {
+  min-width: 0;
+}
+.mcard {
+  display: grid;
+  /* One column the card's own width, so a long match name is cut short instead of widening the card. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-decoration: none;
+  transition:
+    background-color 140ms,
+    border-color 140ms;
+}
+.mcard:hover {
+  background: var(--raise);
+  border-color: var(--line-2);
+}
+.mcard-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.mrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+.mrow > :first-child {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.claim-chip {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 20%, transparent);
+  color: var(--tint-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+/* A giveaway that takes no more claims says so in plain grey: a state, not something to press. */
+.claim-chip[data-state="full"],
+.claim-chip[data-state="closed"] {
+  background: var(--hover);
+  color: var(--soft);
+  font-weight: 500;
+}
+.mfoot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 13px;
+}
+.mfoot > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mfoot > :last-child {
+  white-space: nowrap;
+}
+.empty {
+  margin: 32px 0;
+  color: var(--soft);
+}
+
+.team-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.team-line strong {
+  display: block;
+}
+.team-line .soft {
+  display: block;
+  font-size: 14px;
+}
+
+/* World's team images are square: a ball on the team's colour. */
+.crest {
+  flex: none;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.crest.blank {
+  display: inline-grid;
+  place-items: center;
+  background: var(--team);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.section {
+  margin-top: 40px;
+}
+.section h2 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* Three short boxes, as the campaign page's "How it works". */
+.boxes {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .boxes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.box {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.box strong {
+  font-weight: 600;
+}
+.box p {
+  margin: 6px 0 0;
+  color: var(--soft);
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+/* A giveaway, as Jupiter's campaign page: breadcrumb, title and status, the prize large, then the details, with the
+   claim panel beside it on a wide screen and right after the prize on a phone. */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 18px;
+  color: var(--faint);
+  font-size: 14px;
+}
+.crumbs a {
+  color: var(--soft);
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
+.crumbs > :last-child {
+  color: var(--ink);
+}
+.campaign {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 1100px) {
+  .campaign {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 40px;
+    align-items: start;
+  }
+  .campaign > .pledge {
+    position: sticky;
+    top: 84px;
+  }
+}
+/* The giveaway's title, prize and line, in a box with the same smoke as the banner. */
+.campaign-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid color-mix(in srgb, var(--tint) 30%, var(--line));
+  border-radius: 20px;
+  background: var(--box);
+}
+.campaign-head .desc {
+  color: #d4d4d4;
+}
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.big {
+  margin: 10px 0 0;
+  font-size: clamp(48px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.big {
+  color: var(--acc);
+}
+.big span {
+  color: var(--soft);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.desc {
+  max-width: 62ch;
+  margin: 12px 0 0;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.timeline {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@media (min-width: 720px) {
+  .timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+}
+.timeline li::before {
+  content: "";
+  grid-row: 1 / 3;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 50%;
+}
+.timeline li[data-done]::before {
+  border-color: var(--ink);
+  background: center / 14px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.timeline strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.timeline span {
+  color: var(--soft);
+  font-size: 13px;
+}
+.details {
+  margin: 0;
+  font-size: 15px;
+}
+.details.card {
+  padding: 4px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.details div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: baseline;
+}
+.details div + div {
+  border-top: 1px solid var(--line);
+}
+.details dt {
+  padding: 12px 0;
+  color: var(--soft);
+}
+.details dd {
+  margin: 0;
+  padding: 12px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.details a {
+  display: inline-block;
+  margin-inline-start: 12px;
+  padding: 12px 0;
+  margin-block: -12px;
+  white-space: nowrap;
+}
+.details .aside {
+  display: block;
+  color: var(--soft);
+  font-size: 14px;
+}
+.faq {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.faq details + details {
+  border-top: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "+";
+  color: var(--soft);
+  font-size: 20px;
+  line-height: 1;
+}
+.faq details[open] summary::after {
+  content: "–";
+}
+.faq p {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+/* The claim panel. */
+.pledge {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+.panel-icon {
+  display: block;
+  margin-bottom: 16px;
+}
+.pledge h1 {
+  margin: 0;
+  font-size: clamp(24px, 7.5cqi, 30px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.lede {
+  margin: 10px 0 0;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 18px 0 0;
+  border-block: 1px solid var(--line);
+}
+.facts.three {
+  grid-auto-flow: row;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.facts div {
+  padding: 12px 10px 12px 0;
+  min-width: 0;
+}
+.facts div + div {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.facts dt {
+  font-size: 13px;
+  color: var(--soft);
+}
+.facts dd {
+  margin: 4px 0 0;
+  font-size: clamp(15px, 5cqi, 19px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.facts dd.num,
+.facts dd .num {
+  white-space: nowrap;
+}
+.act {
+  margin-top: 18px;
+}
+.act-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+.act-row p {
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+.result {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.result + p,
+.act > p {
+  margin: 8px 0 0;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.act a {
+  white-space: nowrap;
+}
+.pledge .details {
+  margin-top: 16px;
+}
+
+/* Waiting on a wallet or the chain: a thin line that keeps moving, so the page is visibly not stuck. */
+.working {
+  position: relative;
+  height: 2px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: var(--line-2);
+}
+.working::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  background: var(--ink);
+  animation: working 1.4s ease-in-out infinite;
+}
+@keyframes working {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+/* A claim that just landed: the headline settles in and the share's row lights up once, then fades. */
+.arrive {
+  animation: arrive 420ms ease-out both;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+}
+.arrive-row {
+  animation: arrive-row 1.8s ease-out both;
+}
+@keyframes arrive-row {
+  from {
+    background: color-mix(in srgb, var(--acc) 22%, transparent);
+  }
+}
+
+/* A page with nothing to show: not found. */
+.solo {
+  max-width: 40rem;
+  margin: clamp(48px, 10vw, 120px) auto 0;
+  text-align: center;
+}
+.solo .choices {
+  justify-content: center;
+}
+.solo h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.foot {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--faint);
+  font-size: 14px;
+}
+.foot a {
+  display: inline-block;
+  padding: 13px 0;
+  margin: -13px 0;
+}
+
+/* The wallet list, as every Solana app shows it. */
+.wallets {
+  margin: auto;
+  width: min(400px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+}
+.wallets::backdrop {
+  background: rgb(6 7 9 / 0.6);
+}
+.wallets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.wallets h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--hover);
+  color: var(--ink);
+  cursor: pointer;
+}
+.wallets ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wallets li > button,
+.wallets li > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--raise);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.wallets li > button:hover,
+.wallets li > a:hover {
+  background: var(--hover);
+}
+.wallets img,
+.browser-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+.browser-icon {
+  display: grid;
+  place-items: center;
+  background: var(--hover);
+  color: var(--soft);
+}
+.wallet-note {
+  margin-inline-start: auto;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+.account {
+  position: relative;
+}
+.account summary {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 48px;
+  background: var(--hover);
+  list-style: none;
+  cursor: pointer;
+}
+.account summary::-webkit-details-marker {
+  display: none;
+}
+.account-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  display: grid;
+  gap: 12px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--card);
+}
+.account-menu code {
+  overflow-wrap: anywhere;
+  color: var(--soft);
+}
+/* The connected wallet, as exchanges show it: its face, short address and SOL in the bar; in the menu its name, the
+   address (press to copy), the way out to the explorer, its balance and its giveaways. */
+.account summary {
+  gap: 8px;
+}
+.account-sol {
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--line-2);
+  color: var(--soft);
+  font-size: 13px;
+}
+.account-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.account-id > span {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  margin-inline-end: auto;
+}
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 10px;
+  border-block: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 14px;
+}
+.account-row .num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+.account-row svg {
+  width: 14px;
+  height: 11px;
+}
+.account-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 719px) {
+  .account-sol {
+    display: none;
+  }
+  .account summary {
+    padding: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .working {
+    display: none !important;
+  }
+}
+/* An error is said plainly, in World's red, beside the note it would otherwise be mistaken for. */
+p.error {
+  color: var(--no);
+  font-weight: 500;
+}
+
+/* Jupiter layout, 5 Dec. */
+/* rebuild 2 */
+/* Card rows fit their card. */
+/* card column */
+/* Black and white. */
+/* Smoke in boxes. */
+
+/* The landing page: its own header, a smoke hero with a live giveaway, then how it works and who it is for. */
+.land-nav,
+.land {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+}
+.land-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-block: 16px;
+}
+.land-nav nav {
+  display: flex;
+  gap: 24px;
+  margin-inline-start: auto;
+  font-size: 15px;
+  font-weight: 500;
+}
+.land-nav nav a {
+  padding-block: 10px;
+  color: var(--soft);
+  text-decoration: none;
+}
+.land-nav nav a:hover {
+  color: var(--ink);
+}
+@media (max-width: 719px) {
+  .land-nav nav {
+    display: none;
+  }
+  .land-nav .go {
+    margin-inline-start: auto;
+  }
+}
+.land {
+  padding-bottom: 48px;
+}
+.land-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  margin-top: 8px;
+  padding: clamp(28px, 5vw, 72px);
+  border: 1px solid color-mix(in srgb, var(--tint) 30%, var(--line));
+  border-radius: 28px;
+  background: var(--box);
+}
+@media (min-width: 1000px) {
+  .land-hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 56px;
+    min-height: 520px;
+  }
+}
+.land-copy h1 {
+  margin: 0;
+  font-size: clamp(38px, 5.4vw, 72px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.land-copy > p:not(.land-facts) {
+  max-width: 46ch;
+  margin: 20px 0 0;
+  color: #d4d4d4;
+  font-size: clamp(17px, 1.5vw, 20px);
+  text-wrap: pretty;
+}
+.land-facts {
+  margin: 22px 0 0;
+  color: var(--acc);
+  font-size: 15px;
+  font-weight: 600;
+}
+.land-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: var(--card);
+  text-decoration: none;
+}
+.land-offer {
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.gold {
+  color: var(--acc);
+}
+.land-rows {
+  display: grid;
+  /* Shares left, then the clock, which takes the rest of the row. */
+  grid-template-columns: auto minmax(0, 1fr);
+  border-block: 1px solid var(--line);
+}
+.land-rows > span {
+  display: grid;
+  gap: 2px;
+  padding: 10px 10px 10px 0;
+  font-size: 13px;
+}
+.land-rows > span + span {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.land-rows strong {
+  font-size: 17px;
+  white-space: nowrap;
+}
+.duo {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.duo .box {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 24px;
+}
+.duo .box strong {
+  font-size: 19px;
+}
+.duo .quiet {
+  margin-top: 12px;
+}
+/* landing */
+/* banner column */
+/* banner column, rebuild */
+/* banner buttons stack */
+/* rebuild 3 */
+
+/* How it works as three pictures: a drawn icon in a tinted square, a few words under it, arrows between on a wide screen. */
+.steps {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+.steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+@media (min-width: 720px) {
+  .steps li {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 18px;
+  }
+  .steps li + li::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    width: 20px;
+    height: 20px;
+    translate: 0 -50%;
+    background: center / 20px no-repeat
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10h11m-4-4 4 4-4 4' fill='none' stroke='%239a9a9a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+.step-art {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--tint) 30%, var(--card)), var(--card));
+  color: var(--tint-ink);
+}
+.step-art.gold {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--acc) 28%, var(--card)), var(--card));
+  color: var(--acc);
+}
+.steps strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.step-text {
+  display: grid;
+  gap: 6px;
+}
+.steps p {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Who Ridge runs on, as logos. */
+.powered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.brand-logo img {
+  display: block;
+  width: auto;
+  /* World's file has wide margins around the mark, so it is drawn larger than the type beside it. */
+  height: 44px;
+  margin-block: -9px;
+}
+.foot .brand-logo {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+}
+.devnote {
+  margin-inline-start: auto;
+}
+/* steps as pictures */
+/* footer logos */
+/* footer logos, rebuild */
+
+/* The landing, made to move: the live card turns through the open giveaways, totals count up, steps light in order. */
+.land-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.land-facts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+}
+.land-facts svg {
+  width: 22px;
+  height: 22px;
+}
+.land-rows > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.land-rows svg {
+  flex: none;
+  color: var(--soft);
+}
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+.deck-card {
+  animation: deck-in 450ms ease-out;
+}
+@keyframes deck-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+}
+.dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  /* A black backing, since the smoke behind the card can be white. */
+  width: fit-content;
+  margin-inline: auto;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+}
+.dots [role="group"] {
+  display: flex;
+  gap: 2px;
+}
+.dots [role="group"] button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.dots [role="group"] button::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  transition:
+    width 240ms,
+    background-color 240ms;
+}
+.dots [role="group"] button[aria-pressed="true"]::before {
+  width: 22px;
+  background: var(--acc);
+}
+.dots .icon-button {
+  width: 32px;
+  height: 32px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+}
+.how .steps li:nth-child(2) {
+  --i: 1;
+}
+.how .steps li:nth-child(3) {
+  --i: 2;
+}
+.how[data-seen] .step-art {
+  animation: step-lit 900ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 650ms);
+}
+@keyframes step-lit {
+  35% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 2px var(--acc);
+  }
+}
+@media (min-width: 720px) {
+  .how[data-seen] .steps li + li::before {
+    animation: arrow-in 450ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 650ms - 250ms);
+  }
+}
+@keyframes arrow-in {
+  from {
+    opacity: 0.15;
+    transform: translateX(-8px);
+  }
+}
+/* moving landing */
+/* clock column */
+/* clock column, rebuild */
+/* two values */
+/* two values, rebuild */
+
+/* Fixes from the review of 5 Dec. */
+/* On a phone the claim panel comes right after the prize, before the timeline and the rest. */
+@media (max-width: 1099px) {
+  .campaign-main {
+    display: contents;
+  }
+  .campaign > .pledge {
+    order: 1;
+  }
+  .campaign-main > :not(.campaign-head) {
+    order: 2;
+  }
+}
+/* The phone's logo link: a finger-sized target. Search moves into the page where the bar has no room. */
+@media (max-width: 1023px) {
+  .top-brand {
+    min-height: 44px;
+  }
+}
+.page-search {
+  display: none;
+}
+@media (max-width: 559px) {
+  .page-search {
+    display: flex;
+    max-width: none;
+    margin-top: 12px;
+  }
+}
+/* Scrolling tabs fade at the right edge on a phone, so the ones out of view read as more to scroll to. */
+@media (max-width: 719px) {
+  .tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    padding-inline-end: 24px;
+  }
+}
+/* Finger-sized dots and pause button; the dot drawn inside stays small. On a narrow phone the dots give up some
+   width (never under 24px) so the row fits inside the hero. */
+.dots {
+  max-width: 100%;
+}
+.dots [role="group"] {
+  min-width: 0;
+}
+.dots [role="group"] button {
+  flex: 0 1 44px;
+  min-width: 24px;
+  width: 44px;
+  height: 44px;
+}
+.dots .icon-button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.foot .brand-logo {
+  min-height: 44px;
+}
+/* With no giveaway open, the hero is one centred column rather than a half-empty pair. */
+@media (min-width: 1000px) {
+  .land-hero:not(:has(.deck)) {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+  .land-hero:not(:has(.deck)) .choices {
+    justify-content: center;
+  }
+  .land-hero:not(:has(.deck)) .land-copy > p {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+}
+.crest {
+  background: var(--team, var(--hover));
+}
+/* review fixes, rebuild */
+/* phone logo only */
+/* phone logo only, rebuild */
+
+/* Secondary text over the smoke is a lighter grey than on plain cards, so it clears 4.5:1 on the brightest patch. */
+.banner-title .soft {
+  color: #d4d4d4;
+}
+/* lighter secondary text, rebuild */
+
+/* The landing hero and its card take one column their own width on a phone: the hero clips what overflows. */
+.land-hero,
+.land-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.land-card {
+  min-width: 0;
+}
+@media (min-width: 1000px) {
+  .land-hero:has(.deck) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+}
+.deck {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* deck column, rebuild */
+
+/* World's live market for a match: each team with its image and price, the giveaway's team outlined in white, and
+   how many trade it. Each piece sits on its own backing, so it reads over the smoke. */
+.odds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.odds-team,
+.odds-traders {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 12px 4px 5px;
+  border: 1px solid var(--line-2);
+  border-radius: 48px;
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  font-size: 14px;
+}
+.odds-team .crest {
+  border-radius: 50%;
+}
+.odds-team strong {
+  font-weight: 600;
+}
+.odds-team.mine {
+  border-color: var(--acc);
+}
+.odds-traders {
+  padding-inline-start: 10px;
+  color: #d4d4d4;
+}
+.odds-traders svg {
+  width: 16px;
+  height: 16px;
+}
+.prize-token {
+  color: #d4d4d4;
+  font-size: 15px;
+  font-weight: 600;
+}
+.banner-prize .chips {
+  justify-content: center;
+  margin-top: 4px;
+}
+.banner-main .odds,
+.campaign-head .odds {
+  margin-top: 4px;
+}
+.campaign-head .chips {
+  margin: 12px 0 14px;
+}
+.campaign-head .big span {
+  color: #d4d4d4;
+}
+/* On a phone the landing's smoke is a band above the headline, as in the sample, so no word sits on it. */
+@media (max-width: 999px) {
+  .land-hero {
+    padding-top: 240px;
+  }
+  .land-hero::after {
+    content: none;
+  }
+  .land-hero .smoke {
+    height: 260px;
+    mask-image: linear-gradient(#000 55%, transparent 92%);
+  }
+}
+/* The giveaway's header carries the team's image as a big tile on the smoke, matching its share card. On a phone the
+   small image in the title row is enough. */
+.head-tile {
+  display: none;
+}
+@media (min-width: 720px) {
+  .campaign-head {
+    padding-right: calc(132px + clamp(40px, 6vw, 64px));
+  }
+  .head-tile {
+    display: block;
+    position: absolute;
+    top: clamp(20px, 3vw, 32px);
+    right: clamp(20px, 3vw, 32px);
+  }
+  .head-tile .crest {
+    border: 6px solid #000;
+    border-radius: 28px;
+  }
+  .campaign-head .title-row .crest {
+    display: none;
+  }
+}
+/* Loading skeletons (loading.tsx and streamed parts): the page's shape while the server reads the chain. A slow
+   shimmer says it is working; it holds still under reduced motion. */
+.skel {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  border-radius: 8px;
+  background: var(--raise);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skel {
+    background: linear-gradient(90deg, var(--raise) 0%, var(--hover) 50%, var(--raise) 100%) 0 0 / 200% 100%;
+    animation: skel 1.4s ease-in-out infinite;
+  }
+}
+@keyframes skel {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.skel-stack {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.mcard .skel-row {
+  margin: 0;
+}
+/* The landing card's placeholder is the card's own height (measured: 478px on a phone, 441px on a desktop), so
+   nothing below it moves when the card arrives. */
+.deck-skel {
+  height: 478px;
+  border-radius: 20px;
+}
+@media (min-width: 1000px) {
+  .deck-skel {
+    height: 441px;
+  }
+}
+
+/* The claim's tick draws itself once, when the share lands. */
+.got {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.28em;
+  vertical-align: -0.1em;
+}
+.got path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.arrive .got path {
+  animation: got-draw 520ms 150ms ease-out both;
+}
+@keyframes got-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* The footer sits at the bottom of the screen on a short page, and after the content on a long one. */
+.landing,
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.landing > *,
+.main > * {
+  width: 100%;
+}
+.landing > main,
+.main > main {
+  flex: 1 0 auto;
+}
+/* Landing sections: open giveaways, then the cost for a creator. */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-head a {
+  color: var(--soft);
+  font-size: 15px;
+}
+.open-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.open-empty p {
+  margin: 0;
+  font-size: 17px;
+}
+.open-skel {
+  height: 220px;
+  border-radius: var(--radius);
+}
+.creators {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+.creators-lede {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--soft);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.creators-lede strong {
+  color: var(--ink);
+}
+
+/* Back and forward in the app's top bar. */
+.nav-arrows {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+}
+.nav-arrows .icon-button {
+  width: 40px;
+  height: 40px;
+}
+.nav-arrows .icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* World's wordmark, Solana's mark and CASH's logo inside a sentence, at text height. */
+.inline-logo {
+  display: inline-block;
+  width: auto;
+  height: 1em;
+  vertical-align: -0.14em;
+}
+.world-orb {
+  height: 1.1em;
+  border-radius: 50%;
+}
+.cash-logo {
+  border-radius: 50%;
+}
+.inline-brand {
+  white-space: nowrap;
+}
+.inline-brand > img,
+.inline-brand > svg {
+  display: inline-block;
+  margin-right: 0.25em;
+  vertical-align: -0.15em;
+}
+.inline-brand > svg {
+  width: 0.95em;
+  height: auto;
+}
+
+/* On a phone the landing goes straight from the headline to how it works; the open giveaways follow below it. */
+@media (max-width: 999px) {
+  .land-hero .deck {
+    display: none;
+  }
+}
+/* The footer's link to the terms, at the far end. */
+.foot .terms-link {
+  margin-inline-start: auto;
+  color: var(--soft);
+}
+.foot .devnote + .terms-link {
+  margin-inline-start: 0;
+}
+/* A plain reading page (terms and privacy). */
+.prose {
+  max-width: 46rem;
+}
+.prose h1 {
+  margin: 32px 0 4px;
+  font-size: clamp(30px, 5vw, 44px);
+  letter-spacing: -0.03em;
+}
+.prose h2 {
+  margin: 32px 0 8px;
+  font-size: 20px;
+}
+.prose p,
+.prose li {
+  color: #d4d4d4;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.prose ul {
+  padding-left: 20px;
+}
+.prose li + li {
+  margin-top: 10px;
+}
+
+/* The claim dialog (pledge.tsx): the wallet dialog's frame, a summary as a swap's review lists it, then the two steps
+   and one button that moves through them. */
+.claim-modal {
+  width: min(432px, calc(100vw - 32px));
+}
+.claim-sum {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--raise);
+  font-size: 15px;
+}
+.claim-sum > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.claim-sum dt {
+  color: var(--soft);
+}
+.claim-sum dd {
+  margin: 0;
+  text-align: end;
+}
+.claim-steps {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.claim-steps li {
+  display: grid;
+  grid-template-columns: 30px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--faint);
+}
+.claim-steps li[data-state="now"],
+.claim-steps li[data-state="done"] {
+  color: var(--ink);
+}
+.claim-steps .soft {
+  justify-self: end;
+  font-size: 14px;
+  text-align: end;
+}
+.claim-steps .run-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-size: 14px;
+  font-weight: 600;
+}
+.claim-steps li[data-state="now"] .run-mark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.claim-done {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.claim-done .got {
+  width: 56px;
+  height: 56px;
+}
+.claim-done p {
+  margin: 0;
+  color: var(--soft);
+}
+.claim-modal .go[aria-disabled="true"],
+.claim-modal .go[aria-disabled="true"]:hover {
+  background: var(--hover);
+  color: var(--soft);
+  cursor: progress;
+}
+.claim-sum .inline-logo {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── The giveaway page's on-chain pieces (6 Dec): receipts, a mint bar, an odds bar, a claims feed, sharing. ── */
+
+/* A tooltip from the element's data-tip, above it on hover or keyboard focus: where an arrow goes, what a press copies. */
+[data-tip] {
+  position: relative;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  translate: -50% 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* The arrow out to the explorer, and a short address that copies when pressed. */
+.out,
+.details a.out {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px 0 -6px 4px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--soft);
+  vertical-align: middle;
+}
+.out:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.addr {
+  margin: -3px -6px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: copy;
+}
+.addr:hover {
+  background: var(--hover);
+}
+.addr code {
+  font-size: 14px;
+}
+
+/* Claimed so far, as a mint page shows it: a cell per share, lit as each is claimed. */
+.mint {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.mint-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+.mint-bar[data-cells] > span {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--line-2);
+}
+.mint-bar[data-cells] > span[data-on],
+.mint-fill {
+  background: var(--ink);
+}
+.mint-bar:not([data-cells]) {
+  border-radius: 4px;
+  background: var(--line-2);
+  overflow: hidden;
+}
+.mint-count {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+/* World's market as one bar: each team's share of a dollar, the rest as the draw, the giveaway's team in white. */
+.obar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  max-width: 600px;
+  min-width: 0;
+  margin-top: 14px;
+}
+.obar-names {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.obar-names > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #d4d4d4;
+}
+.obar-names .crest,
+.obar-names strong {
+  flex: none;
+}
+.obar-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A row's arrow stays beside its text instead of wrapping under it. */
+.details dd {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.details dd > span:first-child {
+  min-width: 0;
+}
+.obar-names > span[data-mine] {
+  color: #fff;
+  font-weight: 600;
+}
+/* On a narrow screen only the other team's name shortens: the giveaway's team and the draw stay whole. */
+.obar-names > span[data-mine],
+.obar-names > span[data-draw] {
+  flex: none;
+}
+.obar-track {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+.obar-track > span {
+  min-width: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.4);
+}
+.obar-track > span[data-draw] {
+  background: rgb(255 255 255 / 0.16);
+}
+.obar-track > span[data-mine] {
+  background: #fff;
+}
+.obar-foot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfcfcf;
+  font-size: 13px;
+}
+.obar-foot svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The side column: the claim, then sharing, then who claimed. */
+.campaign-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  align-content: start;
+}
+.share,
+.claims {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+.share {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.share h2,
+.claims h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.claims h2 .num {
+  margin-inline-start: 6px;
+  color: var(--soft);
+  font-weight: 400;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-qr {
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+.share-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.feed {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.feed li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.feed li + li {
+  border-top: 1px solid var(--line);
+}
+.identicon {
+  flex: none;
+  border-radius: 6px;
+  background: var(--raise);
+}
+.feed-paid {
+  font-size: 13px;
+}
+.feed-when {
+  margin-inline-start: auto;
+  color: var(--soft);
+  font-size: 13px;
+}
+.feed-more,
+.feed-empty {
+  margin: 0;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+/* Below the two-column width: claim, share, timeline, claims, details, questions, in that order. A QR code is for a
+   second device, so it shows only beside a full-size page. */
+@media (max-width: 1099px) {
+  .campaign-side {
+    display: contents;
+  }
+  .campaign-side > .pledge,
+  .campaign-side > .share {
+    order: 1;
+  }
+  .campaign-main > .sec-timeline {
+    order: 2;
+  }
+  .campaign-side > .claims {
+    order: 3;
+  }
+  .campaign-main > .sec-details {
+    order: 4;
+  }
+  .campaign-main > .sec-faq {
+    order: 5;
+  }
+  .share-qr {
+    display: none;
+  }
+}
+
+/* On a phone the claim stays under the thumb, in the tab bar's place; dialogs rise from the bottom as sheets. */
+.claim-bar {
+  display: none;
+}
+@media (max-width: 719px) {
+  .claim-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--side);
+    border-top: 1px solid var(--line);
+  }
+  .claim-bar > span {
+    display: grid;
+    min-width: 0;
+    font-size: 14px;
+  }
+  .claim-bar strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .claim-bar .soft {
+    color: var(--soft);
+    font-size: 13px;
+  }
+  body:has(.claim-bar) .tabbar {
+    display: none;
+  }
+  .wallets,
+  .claim-modal {
+    width: 100%;
+    max-width: 100vw;
+    margin: auto 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+  }
+}
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  .wallets[open] {
+    animation: sheet-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes sheet-up {
+  from {
+    translate: 0 40px;
+    opacity: 0;
+  }
+}
+
+/* Transaction notes (toast.tsx): a short stack, bottom right on a computer, above the bottom bars on a phone. */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--raise);
+  color: var(--ink);
+  font-size: 14px;
+  pointer-events: auto;
+}
+.toast a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 719px) {
+  .toasts {
+    right: 16px;
+    left: 16px;
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    justify-items: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* Browse: the league tabs and a state selector on one line; on a computer the giveaways as a markets table (each row
+   one link), on a phone as cards. */
+.browse-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.browse-bar .tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.state-track {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.state-track a {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--soft);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.state-track a:hover {
+  color: var(--ink);
+}
+.state-track a[aria-current="page"] {
+  background: color-mix(in srgb, var(--ink) 15%, transparent);
+  color: var(--ink);
+}
+.markets {
+  display: none;
+}
+@media (min-width: 900px) {
+  .markets {
+    display: table;
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .markets + .browse-cards {
+    display: none;
+  }
+  .markets th {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: start;
+  }
+  .markets td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .markets tbody tr {
+    position: relative;
+  }
+  .markets tbody tr:hover {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+  .markets-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .markets-main::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .markets-main > span {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .markets-main .soft {
+    color: var(--soft);
+    font-size: 13px;
+  }
+  .markets .mint {
+    width: 150px;
+    margin-top: 0;
+  }
+}
+
+/* Landing: Ridge's totals under the hero's buttons, and where to check it on the chain. */
+.land-totals {
+  color: var(--soft);
+}
+.verify .details {
+  max-width: 640px;
+}
+.position-share {
+  margin-top: 14px;
+}
+
+/* The resolution clock: a chip in the giveaway's header and a column in the browse table. */
+.resolve-chip .num,
+.resolve-cell .num {
+  font-variant-numeric: tabular-nums;
+}
+.resolve-cell {
+  color: var(--soft);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* The draw's tile: an equals sign on a plain ground, where a team would show its crest. */
+.crest-draw {
+  font-weight: 600;
+  line-height: 1;
+}
