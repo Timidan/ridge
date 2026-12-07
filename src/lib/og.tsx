@@ -18,6 +18,8 @@ async function image(url: string | null | undefined) {
   if (got) images.set(url, got);
   return got;
 }
+/** True once a card's crest has loaded (or it has none): a card drawn without it is not worth keeping. */
+export const crestReady = async (url: string | null | undefined) => !url || (await image(url)) !== null;
 async function fetchImage(url: string) {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(3000) });

@@ -1,7 +1,7 @@
 import { PublicKey } from "@solana/web3.js";
 import { connection, programId } from "@/lib/config";
 import { readGiveaway } from "@/lib/giveaways";
-import { card, claimCard, resultCard } from "@/lib/og";
+import { card, claimCard, crestReady, resultCard } from "@/lib/og";
 import { missedOf, offer } from "@/lib/offer";
 import { worldLive } from "@/lib/world-api";
 import { readStore } from "@/lib/store";
@@ -34,6 +34,9 @@ export default async function Image({ params }: { params: Promise<{ giveaway: st
   if (kept?.key === key) return png(kept.png);
   const each = Number(r.amountEach) / 1e6;
   const dollar = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+  // World's crest can be slow on a cold start; a card drawn without it is served once but not kept, so the next
+  // request (X retries) draws it again.
+  const keep = await crestReady(r.art?.crest);
   // Settled: the card says how it ended and what the fans got, not the offer any more.
   if (r.yesPays != null) {
     const final = (await worldLive(r.mint).catch(() => null))?.timing.final ?? null;
@@ -52,7 +55,7 @@ export default async function Image({ params }: { params: Promise<{ giveaway: st
       color: r.art?.color,
     });
     const body = await image.arrayBuffer();
-    drawn.set(giveaway, { key, png: body });
+    if (keep) drawn.set(giveaway, { key, png: body });
     return png(body);
   }
   const kickoff = r.art
@@ -71,6 +74,6 @@ export default async function Image({ params }: { params: Promise<{ giveaway: st
     color: r.art?.color,
   });
   const body = await image.arrayBuffer();
-  drawn.set(giveaway, { key, png: body });
+  if (keep) drawn.set(giveaway, { key, png: body });
   return png(body);
 }
