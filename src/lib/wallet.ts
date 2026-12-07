@@ -35,6 +35,28 @@ export function watchWallets(onChange: () => void) {
 }
 export const walletList = () => found;
 
+/** The name Solana's Mobile Wallet Adapter registers under. It stands for whichever wallet app on the phone answers. */
+export const PHONE_APP = "Mobile Wallet Adapter";
+
+let phoneApps = false;
+/**
+ * Android only: a wallet app on the phone (Phantom, Solflare and others) signs for this page while the visitor stays
+ * in their browser, through Solana's Mobile Wallet Adapter. Loaded only on Android, registered once.
+ */
+export function registerPhoneApps(chain: `solana:${string}`) {
+  if (phoneApps || typeof window === "undefined" || !/android/i.test(navigator.userAgent)) return;
+  phoneApps = true;
+  void import("@solana-mobile/wallet-standard-mobile").then((m) =>
+    m.registerMwa({
+      appIdentity: { name: "Ridge", uri: location.origin, icon: "apple-icon.png" },
+      authorizationCache: m.createDefaultAuthorizationCache(),
+      chains: [chain],
+      chainSelector: m.createDefaultChainSelector(),
+      onWalletNotFound: m.createDefaultWalletNotFoundHandler(),
+    }),
+  );
+}
+
 /** True when the wallet said no (closed the window, rejected the request). */
 export const rejected = (e: unknown) => /reject|denied|cancel|closed|declin/i.test(e instanceof Error ? e.message : String(e));
 
@@ -49,7 +71,7 @@ export async function connect(wallet: Wallet, chain: `solana:${string}` = "solan
   const feature = wallet.features[SolanaSignTransaction] as SolanaSignTransactionFeature[typeof SolanaSignTransaction];
   return {
     address: account.address,
-    name: wallet.name,
+    name: wallet.name === PHONE_APP ? "your wallet app" : wallet.name,
     sign: async (tx) => {
       const [out] = await feature.signTransaction({ account, chain, transaction: await tx.serialize({ requireAllSignatures: false, verifySignatures: false }) });
       return out.signedTransaction;

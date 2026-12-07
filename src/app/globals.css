@@ -1056,6 +1056,14 @@ code {
   height: 32px;
   border-radius: 8px;
 }
+.app-pair {
+  display: flex;
+  flex: none;
+}
+.app-pair img + img {
+  margin-inline-start: -8px;
+  box-shadow: 0 0 0 2px var(--raise);
+}
 .browser-icon {
   display: grid;
   place-items: center;

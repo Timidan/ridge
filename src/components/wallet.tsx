@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SolanaMark } from "@/components/brands";
 import { Address, Out } from "@/components/chain";
 import { Identicon } from "@/components/mint-bar";
-import { NO_WALLETS, type Signer, connect, localSigner, practiceSecret, rejected, walletList, watchWallets } from "@/lib/wallet";
+import { NO_WALLETS, PHONE_APP, type Signer, connect, localSigner, practiceSecret, registerPhoneApps, rejected, walletList, watchWallets } from "@/lib/wallet";
 
 // One wallet connection for the whole site, as in any Solana app: Connect wallet in the header opens a list of the
 // browser's Solana wallets. Pages ask for a wallet with `connectWallet()`, which opens the same list and resolves with
@@ -64,6 +64,8 @@ export function WalletProvider({ children, chain, browser, keys }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const waiting = useRef<((s: Signer | null) => void) | null>(null);
   const tried = useRef(false);
+  // On Android, wallet apps sign over this page instead of opening it in their own browser.
+  useEffect(() => registerPhoneApps(chain), [chain]);
 
   // Reconnect the wallet used last time without asking: the browser wallet from its kept key, an app only if it
   // already trusts this site (a silent connect fails otherwise, and nothing is shown).
@@ -118,7 +120,8 @@ export function WalletProvider({ children, chain, browser, keys }: Props) {
       settle(s);
       dialog.current?.close();
     } catch (e) {
-      setError(rejected(e) ? `You closed the request in ${name}.` : `${name} didn’t connect. Try again.`);
+      const app = name === PHONE_APP ? "your wallet app" : name;
+      setError(rejected(e) ? `You closed the request in ${app}.` : `${name === PHONE_APP ? "Your wallet app" : name} didn’t connect. Try again.`);
     } finally {
       setBusy("");
     }
@@ -137,16 +140,31 @@ export function WalletProvider({ children, chain, browser, keys }: Props) {
           </button>
         </div>
         <ul>
-          {wallets.map((w) => (
-            <li key={w.name}>
-              <button type="button" onClick={() => void pick(w.name, () => connect(w, chain))} disabled={!!busy}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- the wallet's own icon, a data URL it registers */}
-                <img src={w.icon} alt="" width={32} height={32} />
-                <span>{w.name}</span>
-                {busy === w.name && <span className="wallet-note">Approve in {w.name}</span>}
-              </button>
-            </li>
-          ))}
+          {[...wallets].sort((a, b) => Number(b.name === PHONE_APP) - Number(a.name === PHONE_APP)).map((w) =>
+            w.name === PHONE_APP ? (
+              <li key={w.name}>
+                <button type="button" onClick={() => void pick(w.name, () => connect(w, chain))} disabled={!!busy}>
+                  <span className="app-pair" aria-hidden="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 32px local logos */}
+                    <img src="/wallets/phantom.png" alt="" width={32} height={32} />
+                    {/* eslint-disable-next-line @next/next/no-img-element -- 32px local logos */}
+                    <img src="/wallets/solflare.png" alt="" width={32} height={32} />
+                  </span>
+                  <span>Phantom or Solflare</span>
+                  <span className="wallet-note">{busy === w.name ? "Approve in app" : "Stay here"}</span>
+                </button>
+              </li>
+            ) : (
+              <li key={w.name}>
+                <button type="button" onClick={() => void pick(w.name, () => connect(w, chain))} disabled={!!busy}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- the wallet's own icon, a data URL it registers */}
+                  <img src={w.icon} alt="" width={32} height={32} />
+                  <span>{w.name}</span>
+                  {busy === w.name && <span className="wallet-note">Approve in {w.name}</span>}
+                </button>
+              </li>
+            ),
+          )}
           {browser && (
             <li>
               <button type="button" onClick={() => void pick(BROWSER, async () => localSigner(await practiceSecret(), "your browser wallet"))} disabled={!!busy}>
