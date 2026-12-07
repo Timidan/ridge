@@ -46,6 +46,15 @@ let phoneApps = false;
 export function registerPhoneApps(chain: `solana:${string}`) {
   if (phoneApps || typeof window === "undefined" || !/android/i.test(navigator.userAgent)) return;
   phoneApps = true;
+  // The adapter shows its own steps (allow connections, connect, errors) on document.body. While one of this site's
+  // dialogs is open, everything outside it is inert and below it, so each step moves into the top open dialog.
+  new MutationObserver((changes) => {
+    for (const change of changes)
+      for (const node of change.addedNodes) {
+        if (!(node instanceof HTMLElement) || !node.tagName.startsWith("MOBILE-WALLET-ADAPTER-")) continue;
+        [...document.querySelectorAll("dialog")].filter((d) => d.matches(":modal")).at(-1)?.append(node);
+      }
+  }).observe(document.body, { childList: true });
   void import("@solana-mobile/wallet-standard-mobile").then((m) =>
     m.registerMwa({
       appIdentity: { name: "Ridge", uri: location.origin, icon: "apple-icon.png" },
