@@ -12,6 +12,7 @@ A football giveaway that pays only if your team wins. The prize is locked on Sol
 [![Program](https://img.shields.io/badge/program-native%20Rust%2C%2039.5%20KB-000?logo=rust)](programs/giveaway/src/lib.rs)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)](src/app)
 [![Checks](https://img.shields.io/badge/checks-9%20program%20%2B%206%20unit-2ea44f)](#run-it-yourself)
+[![License: MIT](https://img.shields.io/badge/license-MIT-000)](LICENSE)
 
 **[Live site](https://ridge.timidan.xyz)** · **[Watch the film](https://youtu.be/tr9cpmEE8gg)** · **[A real giveaway](https://ridge.timidan.xyz/g/Hut5Y4JhJjRPArKFSfoBj8teLoj9AyzqxxTfpjDGesSU)**
 
@@ -245,3 +246,7 @@ The program builds as SBPF v3 with Agave 4.4.2 (platform tools v1.57, `solana-pr
 ## Hackathon
 
 Built from 3 December 2026 for the Solana Foundation's Perps and Prediction Markets hackathon. Everything in this repository was written during the event.
+
+## License
+
+[MIT](LICENSE). Open-source components: Next.js, React, @solana/web3.js and Wallet Standard, each under its own license.
