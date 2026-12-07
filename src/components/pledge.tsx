@@ -1,6 +1,7 @@
 "use client";
 
 import { Cash, World } from "@/components/brands";
+import { Address, Out } from "@/components/chain";
 import { Connection, PublicKey, Transaction } from "@solana/web3.js";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -447,12 +448,8 @@ export function Pledge(p: PledgeProps) {
             <div>
               <dt>Your wallet</dt>
               <dd>
-                <code>{short(mine)}</code>
-                {!p.local && (
-                  <a href={solscan(`account/${mine}`)} rel="noopener">
-                    View your wallet
-                  </a>
-                )}
+                <Address value={mine} what="wallet" />
+                {!p.local && <Out href={solscan(`account/${mine}`)} tip="View your wallet" />}
               </dd>
             </div>
             <div className={justClaimed ? "arrive-row" : undefined}>

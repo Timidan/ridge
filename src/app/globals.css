@@ -2180,13 +2180,14 @@ p.error {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* A row's arrow stays beside its text instead of wrapping under it. */
-.details dd {
+/* A row's arrow stays beside its text instead of wrapping under it. Only rows with an arrow: in a row of running
+   text, flex would make each word run its own item and squeeze the first one to a letter a line. */
+.details dd:has(> .out) {
   display: flex;
   align-items: center;
   gap: 2px;
 }
-.details dd > span:first-child {
+.details dd:has(> .out) > span:first-child {
   min-width: 0;
 }
 .obar-names > span[data-mine] {
